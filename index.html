@@ -284,16 +284,6 @@ details .note{grid-column:1/-1;margin-top:6px}
         <div class="em">이메일 주소를 확인해 주세요.</div>
       </div>
 
-      <div class="f" data-f="kakao">
-        <span class="lb">딩마녀의 ‘부의 추월차선’ 비밀공방 오픈카톡방에 입장하셨나요?<span class="req">*</span>
-          <span class="hint">입장 후 신청 글타래에 참여해 주세요. 오픈카톡방에 입장해야 무료강의가 신청됩니다.</span></span>
-        <div class="chips">
-          <input type="radio" name="kakao" id="k1" value="네"><label for="k1">네</label>
-          <input type="radio" name="kakao" id="k2" value="아니오"><label for="k2">아니오</label>
-        </div>
-        <div class="kk-box"><span>비밀번호 <b>ding</b></span><a href="https://open.kakao.com/o/gQqm78Pf" target="_blank" rel="noopener">입장하기 ↗</a></div>
-        <div class="em">입장 여부를 선택해 주세요.</div>
-      </div>
 
       <div class="f" data-f="source">
         <span class="lb">이번 특강을 어디서 알게 되셨나요?<span class="req">*</span></span>
@@ -484,7 +474,6 @@ function validate(){
   if(!(v.name||'').trim()) bad.push('name');
   if(!/^01[016789]-?\d{3,4}-?\d{4}$/.test(v.phone||'')) bad.push('phone');
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((v.email||'').trim())) bad.push('email');
-  if(!v.kakao) bad.push('kakao');
   if(!v.source) bad.push('source');
   if(!v.copyright) bad.push('copy');
   if(!v.privacy) bad.push('privacy');
@@ -502,7 +491,7 @@ fm.addEventListener('submit', async e=>{
   const data = new URLSearchParams({
     course: v.course, courseName: c ? c.cat : '',
     name: v.name.trim(), phone: v.phone, email: v.email.trim(),
-    kakao: v.kakao, source: v.source==='기타' && (v.sourceEtc||'').trim() ? '기타: '+v.sourceEtc.trim() : v.source,
+    source: v.source==='기타' && (v.sourceEtc||'').trim() ? '기타: '+v.sourceEtc.trim() : v.source,
     copyright: v.copyright, privacy: v.privacy, page: location.href
   });
   const sb = $('#sb'); sb.disabled = true; $('#sbt').textContent = '신청하는 중…';
